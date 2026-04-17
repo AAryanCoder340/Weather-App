@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="Style.css" />
+</head>
+<body>
+  <div id="bg"></div>
+
+  <div class="app">
+    <div class="header">
+      <div class="logo">Aa<span>ry</span>an</div>
+      <div class="header-right">
+        <div class="unit-toggle">
+          <button class="unit-btn active" id="btnC">°C</button>
+          <button class="unit-btn" id="btnF">°F</button>
+        </div>
+        <div class="time-badge" id="clockBadge"></div>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <input class="search-input" id="searchInput" type="text" placeholder="Search city, country…" autocomplete="off" />
+
+      <button class="search-btn" id="searchBtn" title="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+      </button>
+
+      <button class="geo-btn" id="geoBtn" title="Use my location" aria-label="Use my location">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="7"></circle>
+          <circle cx="12" cy="12" r="2.5"></circle>
+          <line x1="12" y1="2" x2="12" y2="5"></line>
+          <line x1="12" y1="19" x2="12" y2="22"></line>
+          <line x1="2" y1="12" x2="5" y2="12"></line>
+          <line x1="19" y1="12" x2="22" y2="12"></line>
+        </svg>
+      </button>
+
+      <div class="suggestions" id="suggestions"></div>
+    </div>
+
+    <div class="status-msg" id="statusMsg"></div>
+
+    <div class="main-card" id="mainCard">
+      <div class="city-line">
+        <div>
+          <div class="city-name" id="cityName">—</div>
+          <div class="country-tag" id="countryTag"></div>
+        </div>
+        <svg class="weather-icon-main" id="mainIcon" viewBox="0 0 100 100"></svg>
+      </div>
+
+      <div class="temp-block">
+        <div class="temperature" id="tempValue">—</div>
+        <div class="temp-unit" id="tempUnit">°C</div>
+      </div>
+
+      <div class="condition-text" id="conditionText">—</div>
+      <div class="feels-like">Feels like <span id="feelsLike">—</span></div>
+
+      <div class="stats-grid">
+        <div class="stat-item">
+          <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z"></path>
+            <circle cx="12" cy="9" r="2.5"></circle>
+          </svg>
+          <div class="stat-label">Humidity</div>
+          <div class="stat-value" id="statHumidity">—</div>
+        </div>
+
+        <div class="stat-item">
+          <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"></path>
+            <path d="M9.6 4.6A2 2 0 1 1 11 8H2"></path>
+            <path d="M12.6 19.4A2 2 0 1 0 14 16H2"></path>
+          </svg>
+          <div class="stat-label">Wind</div>
+          <div class="stat-value" id="statWind">—</div>
+        </div>
+
+        <div class="stat-item">
+          <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <div class="stat-label">Visibility</div>
+          <div class="stat-value" id="statVis">—</div>
+        </div>
+
+        <div class="stat-item">
+          <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <div class="stat-label">Pressure</div>
+          <div class="stat-value" id="statPressure">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="forecast-section" id="forecastSection">
+      <div class="section-label">7-Day Forecast</div>
+      <div class="forecast-row" id="forecastRow"></div>
+    </div>
+
+    <div class="extra-row" id="extraRow">
+      <div class="extra-card">
+        <div class="extra-card-title">UV Index</div>
+        <div class="uv-value" id="uvValue">—</div>
+        <div class="uv-label" id="uvLabel">—</div>
+        <div class="uv-bar-wrap">
+          <div class="uv-bar-bg">
+            <div class="uv-indicator" id="uvIndicator" style="left: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="extra-card">
+        <div class="extra-card-title">Sunrise &amp; Sunset</div>
+        <div class="sun-times">
+          <div class="sun-item">
+            <div class="sun-time" id="sunriseTime">—</div>
+            <div class="sun-label">Sunrise</div>
+          </div>
+
+          <svg class="sun-arc" viewBox="0 0 100 50" fill="none">
+            <path d="M5 45 Q50 -5 95 45" stroke="rgba(168,200,232,0.3)" stroke-width="1.5" fill="none" stroke-dasharray="4 3"></path>
+            <circle id="sunPos" cx="50" cy="20" r="5" fill="rgba(255,200,80,0.85)"></circle>
+          </svg>
+
+          <div class="sun-item">
+            <div class="sun-time" id="sunsetTime">—</div>
+            <div class="sun-label">Sunset</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="Script.js"></script>
+</body>
+</html>
